@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "491817551749",
+    "project_id": "uniridda",
+    "storage_bucket": "uniridda.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:491817551749:android:2aa62a88cab8041212a6ec",
+        "android_client_info": {
+          "package_name": "com.example.uniridda"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA7TsRXLjloT3RHV_MEG1jT0XgZO2gtibc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
