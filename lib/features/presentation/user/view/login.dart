@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:uniridda/core/validation/form.dart';
 import 'package:uniridda/features/presentation/provider/auth_provider.dart';
+import 'package:uniridda/features/presentation/user/widgets/circle_animation.dart';
 import 'package:uniridda/features/presentation/user/widgets/snack_bar.dart';
 import 'package:uniridda/features/presentation/user/widgets/text_field.dart';
 
@@ -19,6 +20,7 @@ class _LoginState extends ConsumerState<Login> {
   final authKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
+    final loading = ref.watch(authProvider);
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -74,20 +76,14 @@ class _LoginState extends ConsumerState<Login> {
                           color: Colors.black,
                         ),
                       ),
-                      textFieldAll('E-Mail', Icons.email, false, _email, (
+                      textFieldAll('E-Mail', Icons.email, _email, (value) {
+                        return valid.checkEmail(value);
+                      }, ref),
+                      textFieldAll('Password', Icons.password, _password, (
                         value,
                       ) {
-                        return valid.checkEmail(value);
-                      }),
-                      textFieldAll(
-                        'Password',
-                        Icons.password,
-                        true,
-                        _password,
-                        (value) {
-                          return valid.checkPassword(value);
-                        },
-                      ),
+                        return valid.checkPassword(value);
+                      }, ref),
                       GestureDetector(
                         onTap: () async {
                           final auth = ref.watch(authProvider.notifier);
@@ -113,7 +109,7 @@ class _LoginState extends ConsumerState<Login> {
                             showSnackbar(
                               context,
                               check,
-                              const Color.fromARGB(255, 0, 150, 5),
+                              const Color.fromARGB(255, 255, 0, 0),
                             );
                           }
                         },
@@ -125,13 +121,15 @@ class _LoginState extends ConsumerState<Login> {
                             borderRadius: BorderRadius.circular(50),
                           ),
                           child: Center(
-                            child: Text(
-                              'Log In',
-                              style: GoogleFonts.poppins(
-                                fontWeight: FontWeight.w700,
-                                color: Colors.black,
-                              ),
-                            ),
+                            child: loading
+                                ?CircleAnimation(width:30,speed: 2,)
+                                : Text(
+                                    'Log In',
+                                    style: GoogleFonts.poppins(
+                                      fontWeight: FontWeight.w700,
+                                      color: Colors.black,
+                                    ),
+                                  ),
                           ),
                         ),
                       ),
@@ -150,7 +148,7 @@ class _LoginState extends ConsumerState<Login> {
                         onTap: () async {
                           final auth = ref.watch(authProvider.notifier);
 
-                          final check = await auth.googleign();
+                          final check = await auth.googleLogin();
                           if (check == 'Successfull') {
                             showSnackbar(
                               context,
@@ -163,7 +161,7 @@ class _LoginState extends ConsumerState<Login> {
                           showSnackbar(
                             context,
                             check,
-                            const Color.fromARGB(255, 0, 150, 5),
+                            const Color.fromARGB(255, 150, 0, 0),
                           );
                         },
                         child: Container(
@@ -228,7 +226,7 @@ class _LoginState extends ConsumerState<Login> {
             Positioned(
               top: 80,
               right: 15,
-              child: Image.asset('assets/tier.png', width: 180),
+              child: CircleAnimation(width:180,speed: 6,),
             ),
           ],
         ),

@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:uniridda/features/data/models/auth_model.dart';
 import 'package:uniridda/features/domain/repositories/auth_repo.dart';
@@ -67,10 +68,7 @@ class AuthImpl implements AuthRepo {
   @override
   Future<String?> googleSignup() async {
     try {
-      await sign.initialize(
-        serverClientId:
-            '491817551749-k9795uoah984194dvg68ap82jn2nvefj.apps.googleusercontent.com',
-      );
+      await sign.initialize(serverClientId: dotenv.env['SERVICE_CLIENT_ID']!);
       final GoogleSignInAccount account = await sign.authenticate();
 
       final GoogleSignInAuthentication googleAuth = account.authentication;
@@ -91,6 +89,30 @@ class AuthImpl implements AuthRepo {
           role: 'user',
         );
         await db.collection('authUser').doc(data.id).set(data.toMap());
+          return null;
+      }
+
+    return 'email-already-in-use';
+    } on FirebaseAuthException catch (e) {
+      return e.message;
+    }
+  }
+
+  @override
+  Future<String?> googleLogin() async {
+    try {
+      await sign.initialize(serverClientId: dotenv.env['SERVICE_CLIENT_ID']!);
+      final GoogleSignInAccount account = await sign.authenticate();
+
+      final GoogleSignInAuthentication googleAuth = account.authentication;
+      final credential = GoogleAuthProvider.credential(
+        idToken: googleAuth.idToken,
+      );
+      final UserCredential userData = await auth.signInWithCredential(
+        credential,
+      );
+      if (userData.additionalUserInfo!.isNewUser) {
+        return "don't have account";
       }
 
       return null;

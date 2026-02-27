@@ -74,7 +74,7 @@ class AuthNotifier extends StateNotifier<bool> {
     return user;
   }
 
-  Future<String> googleign() async {
+  Future<String> googleSignup() async {
     state = true;
     final m = await auth.googleSignup();
     state = false;
@@ -82,8 +82,8 @@ class AuthNotifier extends StateNotifier<bool> {
       return 'Successfull';
     }
     switch (m) {
-      case 'admin already exist':
-        return 'admin already exist';
+      case "don't have account":
+        return "Please register account";
       case 'email-already-in-use':
         return 'This email is already registered';
       case 'invalid-email':
@@ -98,6 +98,33 @@ class AuthNotifier extends StateNotifier<bool> {
         return 'Something went wrong. Please try again';
       default:
         return 'Signup failed. Please try again';
+    }
+  }
+
+  Future<String> googleLogin() async {
+    state = true;
+    final m = await auth.googleLogin();
+    state = false;
+    if (m == null) {
+      return 'Successfull';
+    }
+    switch (m) {
+      case "don't have account":
+        return "Please register account";
+      case 'email-already-in-use':
+        return 'This email is already registered';
+      case 'invalid-email':
+        return 'Please enter a valid email address';
+      case 'weak-password':
+        return 'Password must be at least 6 characters';
+      case 'operation-not-allowed':
+        return 'Signup is currently disabled';
+      case 'network-request-failed':
+        return 'Check your internet connection';
+      case 'Something went wrong. Please try again':
+        return 'Something went wrong. Please try again';
+      default:
+        return 'Login Failed. Please try again';
     }
   }
 }

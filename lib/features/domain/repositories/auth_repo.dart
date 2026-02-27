@@ -6,4 +6,5 @@ abstract class AuthRepo {
   Future<String?> logout();
   Future<AuthModel?> currentUser();
   Future<String?> googleSignup();
+  Future<String?> googleLogin();
 }

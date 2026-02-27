@@ -12,6 +12,7 @@ import 'package:uniridda/features/presentation/user/view/Navigation_bar.dart';
 import 'package:uniridda/features/presentation/user/view/login.dart';
 import 'package:uniridda/features/presentation/user/view/signup.dart';
 import 'package:uniridda/features/presentation/user/view/start.dart';
+import 'package:uniridda/features/presentation/user/widgets/loading.dart';
 import 'package:uniridda/firebase_options.dart';
 
 final url = dotenv.env['SUPABASE_URL']!;
@@ -43,15 +44,7 @@ class MyApp extends StatelessWidget {
             future: user(),
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
-                return Shimmer.fromColors(
-                  baseColor: const Color.fromARGB(255, 0, 0, 0),
-                  highlightColor: const Color.fromARGB(255, 57, 57, 57),
-                  child: Container(
-                    height: 100,
-                    width: double.infinity,
-                    color: const Color.fromARGB(255, 0, 0, 0),
-                  ),
-                );
+                return Loading();
               } else if (!snapshot.hasData) {
                 return Start();
               } else {

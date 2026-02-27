@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:uniridda/features/presentation/user/widgets/circle_animation.dart';
+import 'package:uniridda/features/presentation/user/widgets/texts.dart';
 
 class Home extends ConsumerStatefulWidget {
   const Home({super.key});
@@ -13,7 +15,7 @@ class _HomeState extends ConsumerState<Home> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(child: Text('home'),),
+      body: Center(child: text1(''),),
     );
   }
 }
